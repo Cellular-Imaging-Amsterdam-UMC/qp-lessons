@@ -10,6 +10,7 @@
 //  - All detection parameters configurable via dialog
 //************************************************************/
 
+import qupath.fx.utils.FXUtils
 import qupath.ext.biop.cellpose.Cellpose2D
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.plugins.parameters.ParameterList
@@ -172,7 +173,10 @@ if (showSettingsDialog) {
         .addBooleanParameter("excludeOnBorders", "Exclude detections on borders", excludeOnBordersDefault,
             "If enabled, removes detections touching image borders")
 
-    if (!GuiDialogs.showParameterDialog("Run Custom Cellpose Model", params)) {
+    boolean accepted = FXUtils.callOnApplicationThread {
+        GuiDialogs.showParameterDialog("Run Custom Cellpose Model", params)
+    }
+    if (!accepted) {
         println "Cellpose: cancelled by user."
         return
     }

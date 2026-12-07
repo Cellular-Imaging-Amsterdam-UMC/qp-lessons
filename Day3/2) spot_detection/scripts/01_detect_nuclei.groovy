@@ -25,6 +25,7 @@
  *     * "Cells"  when cellexpansion  > 0
  *************************************************************/
 
+import qupath.fx.utils.FXUtils
 import qupath.ext.stardist.StarDist2D
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.plugins.parameters.ParameterList
@@ -149,7 +150,10 @@ if (showSettingsDialog) {
         .addBooleanParameter("excludeOnBorders", "Exclude detections on borders", excludeOnBordersDefault,
             "If enabled, removes detections touching image borders")
 
-    if (!GuiDialogs.showParameterDialog("StarDist parameters", params)) {
+    boolean accepted = FXUtils.callOnApplicationThread {
+        GuiDialogs.showParameterDialog("StarDist parameters", params)
+    }
+    if (!accepted) {
         println "StarDist: cancelled by user."
         return
     }

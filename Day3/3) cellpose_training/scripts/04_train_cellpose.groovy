@@ -291,7 +291,10 @@ if (showSettingsDialog) {
         .addBooleanParameter("saveFlows", "Save flow fields", saveFlowsDefault,
             "Save flow fields during training (useful for debugging)")
 
-    if (!GuiDialogs.showParameterDialog("Cellpose Training Parameters", params)) {
+    boolean accepted = FXUtils.callOnApplicationThread {
+        GuiDialogs.showParameterDialog("Cellpose Training Parameters", params)
+    }
+    if (!accepted) {
         println "Cellpose training: cancelled by user."
         return
     }

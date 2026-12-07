@@ -46,7 +46,10 @@ def params = new ParameterList()
     .addDoubleParameter("pixelSize", "Pixel size", pixelSizeDefault, "µm/pixel", 0.001, 10.0,
         "The pixel size in micrometers per pixel (isotropic, same for X and Y)")
 
-if (!GuiDialogs.showParameterDialog("Set Image Calibration", params)) {
+boolean accepted = FXUtils.callOnApplicationThread {
+    GuiDialogs.showParameterDialog("Set Image Calibration", params)
+}
+if (!accepted) {
     println "Calibration: cancelled by user."
     return
 }

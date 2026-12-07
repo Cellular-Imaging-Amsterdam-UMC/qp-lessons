@@ -14,6 +14,7 @@
 // - Parameters are remembered between runs
 //************************************************************/
 
+import qupath.fx.utils.FXUtils
 import qupath.ext.biop.cellpose.Cellpose2D
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.plugins.parameters.ParameterList
@@ -177,7 +178,10 @@ if (showSettingsDialog) {
         .addBooleanParameter("excludeOnBorders", "Exclude detections on borders", excludeOnBordersDefault,
             "If enabled, removes detections touching image borders")
 
-    if (!GuiDialogs.showParameterDialog("Cellpose parameters", params)) {
+    boolean accepted = FXUtils.callOnApplicationThread {
+        GuiDialogs.showParameterDialog("Cellpose parameters", params)
+    }
+    if (!accepted) {
         println "Cellpose: cancelled by user."
         return
     }

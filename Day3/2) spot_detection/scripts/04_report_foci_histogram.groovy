@@ -40,7 +40,10 @@ def params = new ParameterList()
     .addIntParameter("binSize", "Histogram bin size", binSizeDefault, "", 1, 50,
         "Number of foci counts to group into each histogram bin (1 = no binning)")
 
-if (!GuiDialogs.showParameterDialog("Foci Histogram Settings", params)) {
+boolean accepted = FXUtils.callOnApplicationThread {
+    GuiDialogs.showParameterDialog("Foci Histogram Settings", params)
+}
+if (!accepted) {
     println "Report: cancelled by user."
     return
 }

@@ -17,6 +17,7 @@
  * - Adds measurements: "Foci: Count (nucleus)"
  *************************************************************/
 
+import qupath.fx.utils.FXUtils
 import qupath.ext.stardist.StarDist2D
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.plugins.parameters.ParameterList
@@ -194,7 +195,10 @@ if (showSettingsDialog) {
             "Leave blank to use model defaults.")
         .addChoiceParameter("spotiflowPeakMode", "Peak detection", spotiflowPeakModeDefault, spotiflowPeakModeChoices)
 
-    if (!GuiDialogs.showParameterDialog("StarDist + Spotiflow Parameters", params)) {
+    boolean accepted = FXUtils.callOnApplicationThread {
+        GuiDialogs.showParameterDialog("StarDist + Spotiflow Parameters", params)
+    }
+    if (!accepted) {
         println "Cancelled by user."
         return
     }

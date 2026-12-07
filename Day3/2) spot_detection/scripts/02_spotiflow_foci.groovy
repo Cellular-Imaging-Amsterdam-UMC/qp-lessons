@@ -15,6 +15,7 @@
  * - Adds "Foci: Count" measurement to each nucleus annotation
  *************************************************************/
 
+import qupath.fx.utils.FXUtils
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.plugins.parameters.ParameterList
 import qupath.lib.objects.PathObjects
@@ -270,7 +271,10 @@ if (showSettingsDialog) {
             "Leave blank to use the model-specific threshold.")
         .addChoiceParameter("spotiflowPeakMode", "Peak detection", spotiflowPeakModeDefault, spotiflowPeakModeChoices)
 
-    if (!GuiDialogs.showParameterDialog("Spotiflow Foci Detection", params)) {
+    boolean accepted = FXUtils.callOnApplicationThread {
+        GuiDialogs.showParameterDialog("Spotiflow Foci Detection", params)
+    }
+    if (!accepted) {
         println "Spotiflow: cancelled by user."
         return
     }
