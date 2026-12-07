@@ -4,6 +4,7 @@
 // -------------
 // Measures the area of the Islet class.
 
+import qupath.fx.utils.FXUtils
 import qupath.lib.gui.QuPathGUI
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 
@@ -40,5 +41,7 @@ if (isletArea == 0) {
 def unit = isCalibrated ? "µm²" : "pixels"
 def message = String.format("Total Islet Area: %.2f %s", isletArea, unit)
 
-GuiDialogs.showInfoNotification("Islet Measurement", message)
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Islet Measurement", message)
+}
 print(message)

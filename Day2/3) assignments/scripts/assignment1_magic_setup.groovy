@@ -7,6 +7,7 @@
 
 // Compatible with QuPath v0.7.0+
 
+import qupath.fx.utils.FXUtils
 import javafx.application.Platform
 import qupath.lib.objects.classes.PathClass
 import qupath.lib.common.ColorTools
@@ -39,4 +40,6 @@ removeAnnotations()
 // 5. Feedback
 print("Assignment 1 Setup Complete!")
 print("Classes defined: " + classes.keySet())
-GuiDialogs.showInfoNotification("Assignment 1 Setup", "Skin layer classes loaded and colors set!\nReady to classify skin.\nSlide: skin.ome.tif")
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Assignment 1 Setup", "Skin layer classes loaded and colors set!\nReady to classify skin.\nSlide: skin.ome.tif")
+}

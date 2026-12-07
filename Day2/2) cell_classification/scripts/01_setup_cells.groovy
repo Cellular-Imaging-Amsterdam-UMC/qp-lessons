@@ -4,6 +4,7 @@
 // ------------
 // Prepares the classes for the Cell Classification lesson.
 
+import qupath.fx.utils.FXUtils
 import javafx.application.Platform
 import qupath.lib.objects.classes.PathClass
 import qupath.lib.common.ColorTools
@@ -28,4 +29,6 @@ Platform.runLater {
 
 removeAnnotations()
 
-GuiDialogs.showInfoNotification("Setup", "Classes 'Normal', 'Apoptotic', and 'Ignore*' ready for cell detection.")
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Setup", "Classes 'Normal', 'Apoptotic', and 'Ignore*' ready for cell detection.")
+}

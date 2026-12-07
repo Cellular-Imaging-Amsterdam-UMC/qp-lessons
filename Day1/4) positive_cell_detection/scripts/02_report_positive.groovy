@@ -4,6 +4,7 @@
 // -------------
 // Calculates the percentage of positive cells.
 
+import qupath.fx.utils.FXUtils
 import qupath.lib.gui.QuPathGUI
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 
@@ -34,7 +35,9 @@ for (cell in cells) {
 }
 
 if (totalCount == 0) {
-    GuiDialogs.showWarningNotification("Report", "Cells found, but none are classified as Positive/Negative.")
+    FXUtils.runOnApplicationThread {
+        GuiDialogs.showWarningNotification("Report", "Cells found, but none are classified as Positive/Negative.")
+    }
     return
 }
 
@@ -45,5 +48,7 @@ def message = String.format(
     totalCount, positiveCount, negativeCount, positivityIndex
 )
 
-GuiDialogs.showInfoNotification("Positive Detection Results", message)
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Positive Detection Results", message)
+}
 print(message)

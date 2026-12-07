@@ -7,6 +7,7 @@
 
 // Compatible with QuPath v0.7.0+
 
+import qupath.fx.utils.FXUtils
 import qupath.lib.gui.QuPathGUI
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.objects.classes.PathClass
@@ -69,7 +70,9 @@ for (annotation in annotations) {
 }
 
 if (totalArea == 0) {
-    GuiDialogs.showWarningNotification("Assignment 1 Report", "Found objects, but none were skin layer classes.")
+    FXUtils.runOnApplicationThread {
+        GuiDialogs.showWarningNotification("Assignment 1 Report", "Found objects, but none were skin layer classes.")
+    }
     return
 }
 
@@ -81,5 +84,7 @@ def summary = classAreas.collect { name, area ->
 // 4. Show your magic result
 def message = "Skin layer summary (Assignment 1)\nSlide: skin.ome.tif\n\n" + summary
 
-GuiDialogs.showInfoNotification("Assignment 1 Report", message)
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Assignment 1 Report", message)
+}
 print(message)

@@ -4,6 +4,7 @@
 // -------------
 // Counts the cells and calculates the Apoptotic Index.
 
+import qupath.fx.utils.FXUtils
 import qupath.lib.gui.QuPathGUI
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 
@@ -38,7 +39,9 @@ for (cell in cells) {
 def totalClassified = normalCount + apoptoticCount
 
 if (totalClassified == 0) {
-    GuiDialogs.showWarningNotification("Report", "Cells found, but none are classified.\nDid you train the object classifier?")
+    FXUtils.runOnApplicationThread {
+        GuiDialogs.showWarningNotification("Report", "Cells found, but none are classified.\nDid you train the object classifier?")
+    }
     return
 }
 
@@ -49,5 +52,7 @@ def message = String.format(
     cells.size(), normalCount, apoptoticCount, apoptoticIndex
 )
 
-GuiDialogs.showInfoNotification("Cell Analysis Results", message)
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Cell Analysis Results", message)
+}
 print(message)

@@ -5,6 +5,7 @@
 // Counts the number of annotations drawn by the user and sums their area.
 // This demonstrates that QuPath "knows" what you drew.
 
+import qupath.fx.utils.FXUtils
 import qupath.lib.gui.QuPathGUI
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 
@@ -47,5 +48,7 @@ if (isCalibrated && totalArea > 1000000) {
 
 def message = String.format("You drew %d annotations.\nTotal Area: %s", count, areaString)
 
-GuiDialogs.showInfoNotification("Basic Measurement", message)
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Basic Measurement", message)
+}
 print(message)

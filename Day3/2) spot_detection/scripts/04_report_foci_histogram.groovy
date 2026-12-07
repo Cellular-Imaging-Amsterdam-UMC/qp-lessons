@@ -14,6 +14,7 @@
  * - Prints summary statistics to the log.
  *************************************************************/
 
+import qupath.fx.utils.FXUtils
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.plugins.parameters.ParameterList
 import javafx.application.Platform
@@ -210,4 +211,6 @@ def summaryMessage = String.format(
     "Nuclei analyzed: %d\nTotal foci: %d\n\nMean: %.2f foci/nucleus\nMedian: %.1f\nRange: %d - %d",
     totalNuclei, totalFoci, meanFoci, medianFoci, minFoci, maxFoci
 )
-GuiDialogs.showInfoNotification("Foci Analysis Complete", summaryMessage)
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Foci Analysis Complete", summaryMessage)
+}

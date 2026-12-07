@@ -1,11 +1,14 @@
 // assignment3_magic_report.groovy
 // Summarizes Dividing vs Non-dividing cell counts for Assignment 3
 
+import qupath.fx.utils.FXUtils
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 
 def detections = getDetectionObjects()
 if (detections.isEmpty()) {
-    GuiDialogs.showWarningNotification("Assignment 3 Report", "No detections found. Run Cell detection first.")
+    FXUtils.runOnApplicationThread {
+        GuiDialogs.showWarningNotification("Assignment 3 Report", "No detections found. Run Cell detection first.")
+    }
     return
 }
 
@@ -24,7 +27,9 @@ for (detection in detections) {
 }
 
 if (total == 0) {
-    GuiDialogs.showWarningNotification("Assignment 3 Report", "Detections exist, but none are labeled as Dividing or Non-dividing.")
+    FXUtils.runOnApplicationThread {
+        GuiDialogs.showWarningNotification("Assignment 3 Report", "Detections exist, but none are labeled as Dividing or Non-dividing.")
+    }
     return
 }
 
@@ -34,5 +39,7 @@ def summary = counts.collect { name, value ->
 }.join("\n")
 
 def message = "CellsNuclei summary\nSlide: CellsNuclei.ome.tif\nTotal labeled cells: ${total}\n\n${summary}"
-GuiDialogs.showInfoNotification("Assignment 3 Report", message)
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Assignment 3 Report", message)
+}
 print(message)

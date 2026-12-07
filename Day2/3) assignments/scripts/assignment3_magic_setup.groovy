@@ -2,6 +2,7 @@
 // QuPath v0.7.0+ helper script for Assignment 3 (CellsNuclei example)
 // Creates the Dividing / Non-dividing classes with vivid colors
 
+import qupath.fx.utils.FXUtils
 import javafx.application.Platform
 import qupath.lib.objects.classes.PathClass
 import qupath.lib.common.ColorTools
@@ -29,6 +30,8 @@ removeAnnotations()
 removeDetections()
 
 print "Assignment 3 Setup Complete!"
-GuiDialogs.showInfoNotification(
-        "Assignment 3 Setup",
-        "Classes created: Dividing, Non-dividing, Background.\nReady to run Cell detection on CellsNuclei.ome.tif.")
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification(
+            "Assignment 3 Setup",
+            "Classes created: Dividing, Non-dividing, Background.\nReady to run Cell detection on CellsNuclei.ome.tif.")
+}

@@ -12,6 +12,7 @@
  * - All images in the project will have their pixel size set to the specified value.
  *************************************************************/
 
+import qupath.fx.utils.FXUtils
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.plugins.parameters.ParameterList
 import qupath.lib.images.servers.PixelCalibration
@@ -110,7 +111,9 @@ def message = "Calibrated ${calibratedCount} images to ${pixelSize} µm/pixel"
 if (errorCount > 0) {
     message += "\n\n${errorCount} errors occurred (see log)"
 }
-GuiDialogs.showInfoNotification("Calibration Complete", message)
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Calibration Complete", message)
+}
 
 // Refresh current image if one is open
 if (getCurrentImageData() != null) {

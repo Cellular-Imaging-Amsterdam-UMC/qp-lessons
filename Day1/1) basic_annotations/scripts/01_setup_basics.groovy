@@ -4,6 +4,7 @@
 // ------------
 // Clears any existing annotations to provide a clean slate for the lesson.
 
+import qupath.fx.utils.FXUtils
 import qupath.lib.gui.QuPathGUI
 import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 
@@ -15,4 +16,6 @@ clearAllObjects()
 // Resets the viewer to fit the image
 // getCurrentViewer().resetView()
 
-GuiDialogs.showInfoNotification("Setup", "Workspace cleared!\nReady to practice annotations.")
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Setup", "Workspace cleared!\nReady to practice annotations.")
+}

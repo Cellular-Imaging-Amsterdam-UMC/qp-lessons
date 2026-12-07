@@ -14,6 +14,7 @@
 //  - Annotations classified as "Validation" for validation data (optional but recommended)
 //************************************************************/
 
+import qupath.fx.utils.FXUtils
 import ij.measure.ResultsTable
 import qupath.ext.biop.cellpose.Cellpose2D
 import qupath.ext.biop.cellpose.CellposeSetup
@@ -457,8 +458,10 @@ try {
     cellpose.showTrainingGraph()
 
     // Show success message
-    GuiDialogs.showInfoNotification("Cellpose Training",
-        "Training complete!\nModel saved as: ${finalModelName}\nLocation: ${modelsDir.absolutePath}")
+    FXUtils.runOnApplicationThread {
+        GuiDialogs.showInfoNotification("Cellpose Training",
+            "Training complete!\nModel saved as: ${finalModelName}\nLocation: ${modelsDir.absolutePath}")
+    }
 
 } catch (Exception e) {
     GuiDialogs.showErrorMessage("Cellpose Training", e.getMessage())

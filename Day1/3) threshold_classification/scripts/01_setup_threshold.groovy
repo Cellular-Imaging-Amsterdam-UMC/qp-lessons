@@ -4,6 +4,7 @@
 // ------------
 // Prepares the classes for the Thresholding lesson.
 
+import qupath.fx.utils.FXUtils
 import javafx.application.Platform
 import qupath.lib.objects.classes.PathClass
 import qupath.lib.common.ColorTools
@@ -30,4 +31,6 @@ Platform.runLater {
 }
 
 removeAnnotations()
-GuiDialogs.showInfoNotification("Setup", "Class 'Islet' ready for thresholding.")
+FXUtils.runOnApplicationThread {
+    GuiDialogs.showInfoNotification("Setup", "Class 'Islet' ready for thresholding.")
+}
